@@ -22,6 +22,7 @@ export interface AgentConfig {
   feishuChatId?: string;
   flags: {
     dangerouslySkipPermissions?: boolean;
+    autoApprovePermissions?: boolean;
     resume?: string;
     model?: string;
     fullAuto?: boolean;

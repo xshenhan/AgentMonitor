@@ -34,6 +34,10 @@ export const config = {
     /** Shared secret token for tunnel authentication */
     token: process.env.RELAY_TOKEN || '',
   },
+  /** Host ID for central platform identification */
+  platformHostId: process.env.PLATFORM_HOST_ID || '',
+  /** Human-readable host name shown in central platform */
+  platformHostName: process.env.PLATFORM_HOST_NAME || '',
   /** Password for dashboard login (if empty, auth is disabled) */
   password: process.env.DASHBOARD_PASSWORD || '',
   telegram: {

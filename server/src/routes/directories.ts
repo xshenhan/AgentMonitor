@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { readFileSync, existsSync } from 'fs';
+import { readFileSync, existsSync, mkdirSync } from 'fs';
 import path from 'path';
 import { DirectoryBrowser } from '../services/DirectoryBrowser.js';
 
@@ -13,6 +13,18 @@ export function directoryRoutes(): Router {
       const entries = browser.listDirectory(dirPath);
       const parent = browser.getParent(dirPath);
       res.json({ path: dirPath, parent, entries });
+    } catch (err) {
+      res.status(400).json({ error: String(err) });
+    }
+  });
+
+  router.post('/', (req, res) => {
+    try {
+      const { path: dirPath } = req.body as { path?: string };
+      if (!dirPath) { res.status(400).json({ error: 'path required' }); return; }
+      const resolved = path.resolve(dirPath);
+      mkdirSync(resolved, { recursive: true });
+      res.json({ path: resolved });
     } catch (err) {
       res.status(400).json({ error: String(err) });
     }

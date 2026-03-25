@@ -17,6 +17,10 @@
       "/home/mhliu/test",
       "/home/mhliu/dav4",
       "/home/mhliu/vrglass"
+    ],
+    "VM-853e819c-ff03-40b6-a675-ce50654c33ca": [
+      "/root/AgentMonitor",
+      "/home"
     ]
   }
 }

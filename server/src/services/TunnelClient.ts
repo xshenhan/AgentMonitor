@@ -80,7 +80,7 @@ export class TunnelClient {
 
     this.ws.on('open', () => {
       console.log('[Tunnel] Connected, authenticating...');
-      this.send({ type: 'auth', token: this.token });
+      this.send({ type: 'auth', token: this.token, hostId: config.platformHostId, hostName: config.platformHostName || config.platformHostId });
     });
 
     this.ws.on('message', (data) => {

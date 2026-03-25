@@ -466,6 +466,14 @@ export class AgentManager extends EventEmitter {
     }
 
     if (this.isClaudePermissionPrompt(msg)) {
+      // Auto-approve: simulate user selecting "Yes" without human intervention
+      if (agent.config.flags.autoApprovePermissions) {
+        const proc = this.processes.get(agent.id);
+        if (proc) {
+          setTimeout(() => proc.sendMessage('1'), 200);
+        }
+        return;
+      }
       this.handleWaitingInput(agent, msg);
     }
   }
